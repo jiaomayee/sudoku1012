@@ -3,55 +3,37 @@ Allow: /
 Disallow: /private/
 Disallow: /admin/
 Disallow: /tmp/
-Disallow: /*.json$
 Disallow: /node_modules/
 Disallow: /.git/
+Disallow: /*.pdf$
+Disallow: /*.doc$
+Disallow: /*.xls$
 
-# 优化程度
-# Google
 User-agent: Googlebot
 Allow: /
 Disallow: /private/
 Disallow: /admin/
-Crawl-delay: 0
 
-# Baidu
 User-agent: Baiduspider
 Allow: /
 Disallow: /private/
 Disallow: /admin/
 Crawl-delay: 1
 
-# Bing
 User-agent: Bingbot
 Allow: /
 Disallow: /private/
 Disallow: /admin/
-Crawl-delay: 0
 
-# Yandex
 User-agent: YandexBot
 Allow: /
 Disallow: /private/
 Disallow: /admin/
 
-# 网上格子算法粗佋的网綜（遵尊 robots.txt规法）
 User-agent: AhrefsBot
 Disallow: /
 
 User-agent: SemrushBot
 Disallow: /
 
-User-agent: MJ12bot
-Allow: /
-
-# 不需要抽取爲了
-Disallow: /*.pdf$
-Disallow: /*.doc$
-Disallow: /*.xls$
-
-# 网站地图
 Sitemap: https://sudokutech.org.cn/sitemap.xml
-# 流量分析配置
-# Google Analytics
-Allow: /ga.js

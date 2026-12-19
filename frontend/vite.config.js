@@ -23,7 +23,7 @@ export default defineConfig({
     proxy: {
       // 配置API代理，确保只有API路径被代理
       '^/sudoku/.*': {
-        target: 'http://localhost:5000',
+        target: 'http://127.0.0.1:5000',
         changeOrigin: true,
         rewrite: (path) => path
       }

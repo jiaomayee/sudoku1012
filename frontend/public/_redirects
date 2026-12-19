@@ -1,0 +1,2 @@
+# Cloudflare Pages SPA fallback: static files take precedence over this rule.
+/*  /index.html  200

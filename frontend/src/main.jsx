@@ -109,9 +109,13 @@ const updatePageMetadata = (pathname) => {
   // 更新Twitter Card标签
   let twitterTitle = document.querySelector('meta[name="twitter:title"]');
   if (twitterTitle) twitterTitle.content = metadata.title.split(' |')[0].trim();
-  
+
   let twitterDescription = document.querySelector('meta[name="twitter:description"]');
   if (twitterDescription) twitterDescription.content = metadata.description;
+
+  // 更新 canonical
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = window.location.origin + pathname;
 };
 
 // 初始化元数据
@@ -163,6 +167,18 @@ root.render(
 );
 
 // 版本信息已移至config/version.js，并由Footer组件显示
+
+// Cloudflare Web Analytics（通过环境变量 VITE_CF_ANALYTICS_TOKEN 配置，见 .env.example）
+if (import.meta.env.VITE_CF_ANALYTICS_TOKEN) {
+  const beacon = document.createElement('script');
+  beacon.defer = true;
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', JSON.stringify({
+    token: import.meta.env.VITE_CF_ANALYTICS_TOKEN,
+    spa: true
+  }));
+  document.head.appendChild(beacon);
+}
 
 // 注册 Service Worker 以启用 PWA 功能
 if ('serviceWorker' in navigator) {

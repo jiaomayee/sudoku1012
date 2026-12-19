@@ -18,6 +18,10 @@ export const LanguageProvider = ({ children }) => {
     // 不再根据浏览器语言自动选择中文，除非用户明确设置
     return 'en-US';
   });
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'zh-CN' ? 'zh-CN' : 'en';
+  }, [language]);
   
   // 获取当前语言的翻译，支持嵌套键和变量替换
   const t = (key, variables = {}) => {
